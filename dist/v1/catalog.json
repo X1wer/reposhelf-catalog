@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 7,
-  "generatedAt": "2026-11-16T20:44:12Z",
-  "expiresAt": "2027-02-14T20:44:12Z",
+  "catalogSerial": 8,
+  "generatedAt": "2026-12-12T23:33:17Z",
+  "expiresAt": "2027-03-12T23:33:17Z",
   "apps": [
     {
       "id": "card-duel",
@@ -56,6 +56,36 @@
         "fülhallgatós ébresztő"
       ],
       "category": "utilities"
+    },
+    {
+      "id": "mahjong-nagyi",
+      "name": "Mahjong Nagyi",
+      "source": {
+        "provider": "github",
+        "repository": "X1wer/Mahjong-Nagyi",
+        "repositoryId": 1494457658
+      },
+      "packageName": "hu.ulpifex.mahjong",
+      "signingCertSha256": [
+        "15e79b9b2b9633c9d75a226d03edb489d3f013df3410df58d45aba2616a07dde"
+      ],
+      "keywords": [
+        "mahjong",
+        "mahjong solitaire",
+        "tile matching",
+        "puzzle",
+        "low vision",
+        "large tiles",
+        "accessibility",
+        "offline game",
+        "madzsong",
+        "párkereső",
+        "kirakós",
+        "gyengénlátó",
+        "nagy betűs",
+        "nagyi"
+      ],
+      "category": "games"
     },
     {
       "id": "orotund",
