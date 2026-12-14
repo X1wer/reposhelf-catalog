@@ -1,0 +1,27 @@
+{
+  "id": "yoio",
+  "name": "yoio",
+  "source": {
+    "provider": "github",
+    "repository": "bitchballout/yoio-bot",
+    "repositoryId": 1493956104
+  },
+  "packageName": "com.pedroca.yoio",
+  "signingCertSha256": [
+    "fb3fdaf4bcd79f19f5844ca7e681d035263a775311fb49159e73ea69226143b0"
+  ],
+  "keywords": [
+    "chatbot",
+    "rule-based chatbot",
+    "markov",
+    "portuguese",
+    "brazilian portuguese",
+    "dictionary",
+    "dialects",
+    "slang",
+    "conversa",
+    "bate-papo",
+    "sem ia"
+  ],
+  "category": "communication"
+}
