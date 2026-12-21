@@ -1,0 +1,33 @@
+{
+  "id": "nagyanyacsavar",
+  "name": "NagyAnyaCsavar",
+  "source": {
+    "provider": "github",
+    "repository": "X1wer/NagyAnyaCsavar",
+    "repositoryId": 1506220727
+  },
+  "packageName": "hu.ulpifex.nagyanyacsavar",
+  "signingCertSha256": [
+    "7c2d5cd3f7d736a05a55eb1ee14d0d503c72d091bada15b29ac92272638633fe"
+  ],
+  "keywords": [
+    "nut sort",
+    "nuts and bolts",
+    "sorting puzzle",
+    "color sort",
+    "puzzle",
+    "low vision",
+    "large pieces",
+    "colour blind",
+    "accessibility",
+    "offline game",
+    "anyacsavar",
+    "csavar",
+    "szortírozós",
+    "kirakós",
+    "gyengénlátó",
+    "színtévesztő",
+    "nagyi"
+  ],
+  "category": "games"
+}
