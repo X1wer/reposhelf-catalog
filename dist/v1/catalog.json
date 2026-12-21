@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 8,
-  "generatedAt": "2026-12-12T23:33:17Z",
-  "expiresAt": "2027-03-12T23:33:17Z",
+  "catalogSerial": 9,
+  "generatedAt": "2026-12-21T18:24:22Z",
+  "expiresAt": "2027-03-21T18:24:22Z",
   "apps": [
     {
       "id": "card-duel",
@@ -28,7 +28,8 @@
         "Kártyapárbaj",
         "kétszemélyes"
       ],
-      "category": "games"
+      "category": "games",
+      "iconSha256": "33acdb54b567b1c199ffc0694d214b6cc94095e083bf37a0377cc72665e51c37"
     },
     {
       "id": "headphone-alarm",
@@ -55,7 +56,8 @@
         "FülesÉbresztő",
         "fülhallgatós ébresztő"
       ],
-      "category": "utilities"
+      "category": "utilities",
+      "iconSha256": "b8033983d368912217a4814946513e3bf909308324faca37eee78013d6c8a7de"
     },
     {
       "id": "mahjong-nagyi",
@@ -85,7 +87,8 @@
         "nagy betűs",
         "nagyi"
       ],
-      "category": "games"
+      "category": "games",
+      "iconSha256": "46ce45d9ee875000dae594cd433dbdbaa201089f775a87a1172b4b53d48ddc94"
     },
     {
       "id": "orotund",
@@ -111,7 +114,8 @@
         "zenelejátszó",
         "zene"
       ],
-      "category": "multimedia"
+      "category": "multimedia",
+      "iconSha256": "bc7a3bda15e9494b6da1ab1e66fa60c643351229b9481cc6fa852f5d8e1a0092"
     },
     {
       "id": "ytdlp-studio",
@@ -133,7 +137,8 @@
         "felirat",
         "lejátszási lista"
       ],
-      "category": "multimedia"
+      "category": "multimedia",
+      "iconSha256": "c70755ea8f0e84434061274dde02bc36c2b9e2aaf71d7b2668b7ba84fd0f561d"
     }
   ]
 }

@@ -143,7 +143,7 @@ def validate_dist(root: pathlib.Path, categories: set[str]) -> tuple[list[str], 
     ids: set[str] = set()
     for app in apps:
         app_id = app.get("id") if isinstance(app, dict) else None
-        errors = bc.validate_entry(app, f"{app_id}.json", categories)
+        errors = bc.validate_entry(app, f"{app_id}.json", categories, built=True)
         problems.extend(f"dist/{app_id}: {e}" for e in errors)
         if app_id in ids:
             problems.append(f"dist/{app_id}: duplikált id")
@@ -152,7 +152,24 @@ def validate_dist(root: pathlib.Path, categories: set[str]) -> tuple[list[str], 
         problems.append("dist: a bejegyzések nincsenek id szerint rendezve")
     if not problems and bc.serialize(catalog) != raw:
         problems.append("dist: nem a build_catalog.py determinisztikus kimenete (kézzel módosították?)")
+    problems.extend(dist_icon_problems(root, apps))
     return problems, apps
+
+
+def dist_icon_problems(root: pathlib.Path, apps: list) -> list[str]:
+    """A `dist/v1/icons` pontosan a hivatkozott ikonokat tartalmazza, a katalógusban rögzített kivonattal (D-153)."""
+    directory = root / "dist" / "v1" / bc.ICONS_DIR
+    expected = {a["id"]: a["iconSha256"] for a in apps if isinstance(a, dict) and isinstance(a.get("iconSha256"), str)}
+    present = {p.name: p for p in directory.iterdir()} if directory.is_dir() else {}
+    problems: list[str] = []
+    for app_id, sha in sorted(expected.items()):
+        path = present.pop(f"{app_id}.png", None)
+        if path is None or path.is_symlink() or not path.is_file():
+            problems.append(f"dist/{app_id}: hiányzik az ikon (dist/v1/icons/{app_id}.png)")
+        elif bc.sha256_hex(path.read_bytes()) != sha:
+            problems.append(f"dist/{app_id}: az ikon kivonata eltér az iconSha256-tól")
+    problems.extend(f"dist/v1/icons/{name}: a katalógus nem hivatkozik rá" for name in sorted(present))
+    return problems
 
 
 def verify_signature(root: pathlib.Path, openssl: str = "openssl") -> tuple[str, str | None]:

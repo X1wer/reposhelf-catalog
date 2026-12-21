@@ -228,5 +228,55 @@ class HardeningTest(BuildTest):
         self.assertEqual(0, bc.main(["--root", str(root), "--serial", "1005"]))
 
 
+def png(width: int, height: int, extra: int = 0) -> bytes:
+    """Egy minimális PNG-fejléc a megadott mérettel (a validátor csak a fejlécet és a méretet vizsgálja)."""
+    ihdr = b"IHDR" + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes([8, 6, 0, 0, 0])
+    return bc.PNG_SIGNATURE + (13).to_bytes(4, "big") + ihdr + b"\0" * 4 + b"\0" * extra
+
+
+class IconTest(unittest.TestCase):
+    """Ikonok (D-153): az `icons/<id>.png` kivonata a kész katalógusba kerül, a kép a dist mellé másolódik."""
+
+    def make_repo(self, icons: dict[str, bytes]) -> pathlib.Path:
+        root = BuildTest.make_repo(self, {"demo-app.json": entry()})
+        (root / "icons").mkdir()
+        for name, data in icons.items():
+            (root / "icons" / name).write_bytes(data)
+        return root
+
+    def test_icon_hash_is_added_and_the_icon_is_copied_next_to_the_catalog(self):
+        icon = png(192, 192)
+        root = self.make_repo({"demo-app.png": icon})
+        [built] = bc.load_entries(root)
+        self.assertEqual(bc.sha256_hex(icon), built["iconSha256"])
+        self.assertEqual([], bc.validate_entry(built, "demo-app.json", CATEGORIES, built=True))
+        self.assertEqual(0, bc.main(["--root", str(root), "--serial", "2"]))
+        self.assertEqual(icon, (root / "dist" / "v1" / "icons" / "demo-app.png").read_bytes())
+        # Az ikon törlése után a dist-ből is eltűnik.
+        (root / "icons" / "demo-app.png").unlink()
+        self.assertEqual(0, bc.main(["--root", str(root), "--serial", "3"]))
+        self.assertFalse((root / "dist" / "v1" / "icons" / "demo-app.png").exists())
+        self.assertNotIn("iconSha256", json.loads((root / "dist" / "v1" / "catalog.json").read_text(encoding="utf-8"))["apps"][0])
+
+    def test_bad_icons_are_rejected(self):
+        cases = {
+            "not a png": {"demo-app.png": b"GIF89a" + b"\0" * 40},
+            "not square": {"demo-app.png": png(192, 96)},
+            "too small": {"demo-app.png": png(32, 32)},
+            "too large": {"demo-app.png": png(1024, 1024)},
+            "too many bytes": {"demo-app.png": png(192, 192, extra=bc.MAX_ICON_BYTES)},
+            "orphan": {"other-app.png": png(192, 192)},
+            "wrong extension": {"demo-app.webp": png(192, 192)},
+        }
+        for label, icons in cases.items():
+            with self.subTest(label):
+                with self.assertRaises(bc.CatalogError):
+                    bc.load_entries(self.make_repo(icons))
+
+    def test_icon_hash_cannot_be_written_into_an_entry_by_hand(self):
+        self.assertTrue(bc.validate_entry(entry(iconSha256="a" * 64), "demo-app.json", CATEGORIES))
+        self.assertTrue(bc.validate_entry(entry(iconSha256="../x"), "demo-app.json", CATEGORIES, built=True))
+
+
 if __name__ == "__main__":
     unittest.main()

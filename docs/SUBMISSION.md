@@ -30,7 +30,9 @@ By submitting, you agree that your contribution to the catalog data is dedicated
    - the repository link, and whether you are the app's developer;
    - if you know them: the package name (`packageName`) and the SHA-256 fingerprint of the signing certificate
      (`signingCertSha256`), and where they come from (for example a value published by the developer).
-4. Do **not** change `dist/`: maintainers generate and sign it.
+4. Optionally add an icon: `icons/<id>.png` (PNG, square, 48–512 pixels, at most 64 KiB; see
+   [SCHEMA.md](SCHEMA.md#icons)). Use the app's own icon only.
+5. Do **not** change `dist/`: maintainers generate and sign it.
 
 ## Automatic checks (GitHub Actions, on every pull request)
 

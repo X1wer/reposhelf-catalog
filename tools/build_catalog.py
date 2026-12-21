@@ -14,7 +14,9 @@ Szabályok (a kliens CatalogParser-ével összhangban, lásd docs/SCHEMA.md):
   * a fájlnév = az `id` + `.json`, az `id` egyedi és érvényes;
   * a repó (`owner/name`, kis- és nagybetűtől függetlenül) egyedi;
   * a kategória a `categories.json` listájából való;
-  * a sorszám (`catalogSerial`) csak nőhet.
+  * a sorszám (`catalogSerial`) csak nőhet;
+  * az ikon (nem kötelező) `icons/<id>.png`: PNG, négyzetes, 48–512 képpont, legfeljebb 64 KiB. A kész katalógusba
+    a SHA-256-ja kerül (`iconSha256`), a kép a `dist/v1/icons/<id>.png` helyre másolódik (D-153).
 
 A validátor SOHA nem lehet megengedőbb a kliensnél: amit a kliens elutasítana, azt itt is el kell utasítani, különben
 a CI zöld, miközben a kliensek kihagyják a bejegyzést (20% fölötti hibaaránynál az egész katalógust).
@@ -24,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import json
 import pathlib
 import re
@@ -54,6 +57,13 @@ RESERVED_NAMES = {"con", "prn", "aux", "nul"} | {f"com{i}" for i in range(1, 10)
 FORBIDDEN_CATEGORIES = {"Cc", "Cf", "Cs", "Co", "Cn", "Zl", "Zp"}
 
 ASSET_FILTER_MAX_LENGTH = 200
+
+# Ikonok (D-153). A kliens legfeljebb 128 KiB-ot és 1024 képpontot fogad el; itt szigorúbbak vagyunk.
+ICONS_DIR = "icons"
+MAX_ICON_BYTES = 64 * 1024
+MIN_ICON_PX = 48
+MAX_ICON_PX = 512
+PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 ASSET_FILTER_MAX_COST = 22
 
 
@@ -182,14 +192,22 @@ def asset_filter_violation(pattern: str) -> str | None:
     return None
 
 
-def validate_entry(entry: object, filename: str, categories: set[str]) -> list[str]:
-    """A bejegyzés hibáinak listája (üres lista = érvényes)."""
+def validate_entry(entry: object, filename: str, categories: set[str], built: bool = False) -> list[str]:
+    """A bejegyzés hibáinak listája (üres lista = érvényes).
+
+    [built]: a kész katalógus (`dist`) bejegyzése, amelyben az eszköz által számolt `iconSha256` is szerepelhet. Az
+    `apps/*.json` fájlokban ez a mező tilos: az ikon kivonatát mindig az eszköz számolja a képfájlból.
+    """
     errors: list[str] = []
     if not isinstance(entry, dict):
         return ["a bejegyzés nem JSON-objektum"]
-    unknown = set(entry) - ALLOWED_KEYS
+    unknown = set(entry) - ALLOWED_KEYS - ({"iconSha256"} if built else set())
     if unknown:
         errors.append(f"ismeretlen mező(k): {', '.join(sorted(unknown))}")
+    if built and "iconSha256" in entry:
+        icon = entry["iconSha256"]
+        if not isinstance(icon, str) or not SHA256_RE.fullmatch(icon):
+            errors.append("az iconSha256 kisbetűs, 64 jegyű hex legyen")
 
     entry_id = entry.get("id")
     if not isinstance(entry_id, str) or not ID_RE.fullmatch(entry_id):
@@ -264,7 +282,62 @@ def reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict:
     return dict(pairs)
 
 
+def sha256_hex(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def png_dimensions(data: bytes) -> tuple[int, int] | None:
+    """A PNG szélessége és magassága az IHDR-blokkból, vagy `None`, ha a fájl nem PNG."""
+    if len(data) < 24 or not data.startswith(PNG_SIGNATURE) or data[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")
+
+
+def icon_problems(data: bytes) -> list[str]:
+    if len(data) > MAX_ICON_BYTES:
+        return [f"legfeljebb {MAX_ICON_BYTES // 1024} KiB lehet ({len(data)} bájt)"]
+    size = png_dimensions(data)
+    if size is None:
+        return ["nem PNG-kép"]
+    width, height = size
+    if width != height:
+        return [f"négyzetes legyen ({width}×{height})"]
+    if not MIN_ICON_PX <= width <= MAX_ICON_PX:
+        return [f"{MIN_ICON_PX} és {MAX_ICON_PX} képpont között legyen ({width}×{height})"]
+    return []
+
+
+def load_icons(root: pathlib.Path, ids: set[str]) -> dict[str, bytes]:
+    """Az `icons/<id>.png` ikonok (id → bájtok). Csak létező bejegyzéshez tartozó, szabályos PNG lehet a mappában."""
+    directory = root / ICONS_DIR
+    if not directory.exists():
+        return {}
+    if directory.is_symlink() or not directory.is_dir():
+        raise CatalogError(f"{ICONS_DIR}: csak szabályos mappa lehet")
+    icons: dict[str, bytes] = {}
+    problems: list[str] = []
+    for path in sorted(directory.iterdir()):
+        label = f"{ICONS_DIR}/{path.name}"
+        if path.is_symlink() or not path.is_file():
+            problems.append(f"{label}: csak szabályos fájl lehet (szimbolikus link nem)")
+        elif not path.name.endswith(".png"):
+            problems.append(f"{label}: csak <id>.png nevű ikon lehet a mappában")
+        elif path.name[:-4] not in ids:
+            problems.append(f"{label}: nincs ilyen azonosítójú bejegyzés")
+        else:
+            data = path.read_bytes()
+            errors = icon_problems(data)
+            if errors:
+                problems.extend(f"{label}: {e}" for e in errors)
+            else:
+                icons[path.name[:-4]] = data
+    if problems:
+        raise CatalogError("\n".join(problems))
+    return icons
+
+
 def load_entries(root: pathlib.Path) -> list[dict]:
+    """Az érvényes bejegyzések a kész katalógus alakjában (ikonnal rendelkezőknél az `iconSha256` mezővel)."""
     categories = set(json.loads((root / "categories.json").read_text(encoding="utf-8"))["categories"])
     entries: list[dict] = []
     problems: list[str] = []
@@ -294,7 +367,22 @@ def load_entries(root: pathlib.Path) -> list[dict]:
         entries.append(entry)
     if problems:
         raise CatalogError("\n".join(problems))
-    return entries
+    icons = load_icons(root, seen_ids)
+    return [dict(e, iconSha256=sha256_hex(icons[e["id"]])) if e["id"] in icons else e for e in entries]
+
+
+def write_icons(root: pathlib.Path, entries: list[dict]) -> None:
+    """A `dist/v1/icons` mappa pontosan a katalógusban hivatkozott ikonokat tartalmazza (a régieket törli)."""
+    out = root / "dist" / "v1" / ICONS_DIR
+    wanted = {f"{e['id']}.png": (root / ICONS_DIR / f"{e['id']}.png").read_bytes() for e in entries if "iconSha256" in e}
+    if out.is_dir():
+        for path in out.iterdir():
+            if path.name not in wanted:
+                path.unlink()
+    if wanted:
+        out.mkdir(parents=True, exist_ok=True)
+        for name, data in wanted.items():
+            (out / name).write_bytes(data)
 
 
 def build(entries: list[dict], serial: int, generated_at: dt.datetime, validity_days: int) -> dict:
@@ -351,6 +439,7 @@ def main(argv: list[str] | None = None) -> int:
         data = serialize(build(entries, args.serial, generated, args.validity_days))
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_bytes(data)
+        write_icons(args.root, entries)
         print(f"Kész: {out.relative_to(args.root)} ({len(entries)} bejegyzés, catalogSerial={args.serial})")
         return 0
     except (CatalogError, UnicodeEncodeError) as exc:
