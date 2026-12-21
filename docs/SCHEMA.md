@@ -4,8 +4,8 @@
 # Catalog schema – schemaVersion 1
 
 The catalog is a public list of open-source Android apps published on GitHub. It contains **only the minimum data needed
-for searching and identification**. Descriptions, READMEs, icons, screenshots and APK files are not part of it: the
-RepoShelf app requests them directly from the listed repository.
+for searching and identification**, plus an optional icon. Descriptions, READMEs, screenshots and APK files are not
+part of it: the RepoShelf app requests them directly from the listed repository.
 
 **Being listed in the catalog is not a security certification.**
 
@@ -14,11 +14,13 @@ RepoShelf app requests them directly from the listed repository.
 | File | Role |
 |---|---|
 | `apps/<id>.json` | One app's entry. Contributors edit these (one app per file → few merge conflicts). |
+| `icons/<id>.png` | Optional icon of the entry (see [Icons](#icons)). |
 | `categories.json` | The fixed list of category IDs. |
 | `schema/app-entry.v1.schema.json` | JSON Schema (draft 2020-12) of an entry – documentation; the Python validator is authoritative. |
 | `schema/catalog.v1.schema.json` | JSON Schema of the built catalog – documentation. |
 | `dist/v1/catalog.json` | The built catalog downloaded by the app. Generated; never edited by hand. |
 | `dist/v1/catalog.json.sig` | Detached signature(s) of `catalog.json`. |
+| `dist/v1/icons/<id>.png` | Copies of the icons, next to the catalog. Generated. |
 | `keys/<keyId>.pub` | Public keys of the catalog signing keys (PEM). Private keys are never in the repository. |
 | `tools/` | `build_catalog.py` (validate and build), `validate_catalog.py` (CI validation), `sign_catalog.py` (signing), tests. |
 
@@ -70,6 +72,22 @@ The build is deterministic: UTF-8, LF line endings, entries sorted by `id`.
 | `keywords` | no | up to 30, each 1–40 characters; no invisible characters; no duplicates | Search keywords – English and Hungarian are welcome. Clients search ignoring accents and case. |
 | `category` | yes | one of `categories.json` | Category. Clients treat an unknown category as `other`. |
 | `assetFilter` | no | a **restricted** regular expression of at most 200 characters (see below) | When a release contains several variants (for example an F-Droid and a GitHub build), selects the installable file. |
+
+## Icons
+
+An entry may have an icon: `icons/<id>.png`. Rules (checked by `build_catalog.py`):
+
+* PNG, square, 48–512 pixels, at most 64 KiB; the file name is the entry's `id`;
+* only icons of existing entries may be in the folder (no other files).
+
+`build_catalog.py` copies the icon to `dist/v1/icons/<id>.png` and writes its SHA-256 into the built entry as
+`iconSha256` (lower-case hex). The field is **computed**: it must not appear in `apps/<id>.json`. Because the catalog
+is signed, the signature also covers the icon: the app downloads `icons/<id>.png` next to `catalog.json` and shows it
+only if its SHA-256 matches. Clients that do not know the field ignore it; an invalid value only drops the icon.
+
+For an installed app, RepoShelf shows Android's own icon instead. Maintainers can export an installed app's icon as
+Android draws it with the `CatalogIconExport` helper of the RepoShelf app repository (instrumentation, see the class
+comment).
 
 Category IDs: `communication`, `development`, `education`, `games`, `graphics`, `internet`, `maps`, `multimedia`,
 `productivity`, `reading`, `science`, `security`, `system`, `utilities`, `other`.

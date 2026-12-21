@@ -252,5 +252,24 @@ class AuditHardeningTest(unittest.TestCase):
             self.assertIn("dist: hiányzik a catalog.json.sig", vc.validate(self.repo.root, require_signature=True, openssl=OPENSSL)[0])
 
 
+class DistIconTest(unittest.TestCase):
+    """A dist ikonjai pontosan a hivatkozottak, a rögzített kivonattal (D-153)."""
+
+    def test_missing_changed_and_extra_icons_are_reported(self):
+        apps = [{"id": "a-app", "iconSha256": bc.sha256_hex(b"icon-a")}, {"id": "b-app"}]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            icons = root / "dist" / "v1" / "icons"
+            icons.mkdir(parents=True)
+            self.assertIn("hiányzik az ikon", "\n".join(vc.dist_icon_problems(root, apps)))
+            (icons / "a-app.png").write_bytes(b"icon-a")
+            self.assertEqual([], vc.dist_icon_problems(root, apps))
+            (icons / "a-app.png").write_bytes(b"changed")
+            self.assertIn("kivonata eltér", "\n".join(vc.dist_icon_problems(root, apps)))
+            (icons / "a-app.png").write_bytes(b"icon-a")
+            (icons / "b-app.png").write_bytes(b"stray")
+            self.assertIn("nem hivatkozik rá", "\n".join(vc.dist_icon_problems(root, apps)))
+
+
 if __name__ == "__main__":
     unittest.main()

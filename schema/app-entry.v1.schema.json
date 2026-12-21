@@ -57,6 +57,11 @@
       "type": "string",
       "maxLength": 200,
       "description": "Reguláris kifejezés a kiadás telepíthető állományának nevére, ha a kiadás több változatot tartalmaz."
+    },
+    "iconSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Csak a kész katalógusban (dist): az icons/<id>.png SHA-256-ja, a build_catalog.py számolja. Az apps/*.json-ban tilos."
     }
   }
 }
