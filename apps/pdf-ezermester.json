@@ -1,0 +1,32 @@
+{
+  "id": "pdf-ezermester",
+  "name": "PDF Ezermester",
+  "source": {
+    "provider": "github",
+    "repository": "X1wer/PDF-Ezermester",
+    "repositoryId": 1506540170
+  },
+  "packageName": "hu.ulpifex.pdfezermester",
+  "signingCertSha256": [
+    "3ceb491655bf640c789ca760c8ba88164be7a3931288d3b71dfec338ab64a16d"
+  ],
+  "keywords": [
+    "pdf",
+    "pdf tools",
+    "pdf converter",
+    "merge pdf",
+    "split pdf",
+    "images to pdf",
+    "word to pdf",
+    "excel to pdf",
+    "powerpoint to pdf",
+    "offline",
+    "pdf szerkesztő",
+    "pdf átalakító",
+    "egyesítés",
+    "szétvágás",
+    "képből pdf",
+    "nagy betűs"
+  ],
+  "category": "utilities"
+}
