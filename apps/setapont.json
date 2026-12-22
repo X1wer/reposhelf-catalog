@@ -1,0 +1,33 @@
+{
+  "id": "setapont",
+  "name": "Sétapont",
+  "source": {
+    "provider": "github",
+    "repository": "X1wer/Setapont",
+    "repositoryId": 1506690907
+  },
+  "packageName": "hu.ulpifex.setapont",
+  "signingCertSha256": [
+    "97c630e1a245c6c5244cb21278edd528aba760f8af6a6a969a07dd987376a593"
+  ],
+  "keywords": [
+    "step counter",
+    "pedometer",
+    "walking",
+    "steps",
+    "daily goal",
+    "low vision",
+    "large text",
+    "accessibility",
+    "offline",
+    "walk points",
+    "lépésszámláló",
+    "lépés",
+    "séta",
+    "sétapont",
+    "pont",
+    "gyengénlátó",
+    "nagyi"
+  ],
+  "category": "utilities"
+}

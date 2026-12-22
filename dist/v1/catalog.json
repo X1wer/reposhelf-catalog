@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 12,
-  "generatedAt": "2026-12-22T04:56:05Z",
-  "expiresAt": "2027-03-22T04:56:05Z",
+  "catalogSerial": 13,
+  "generatedAt": "2026-12-22T06:48:05Z",
+  "expiresAt": "2027-03-22T06:48:05Z",
   "apps": [
     {
       "id": "card-duel",
@@ -183,6 +183,40 @@
       ],
       "category": "utilities",
       "iconSha256": "c56341be558887c5949c457a9056874befc2028826056f2a683e850ba3c8142c"
+    },
+    {
+      "id": "setapont",
+      "name": "Sétapont",
+      "source": {
+        "provider": "github",
+        "repository": "X1wer/Setapont",
+        "repositoryId": 1506690907
+      },
+      "packageName": "hu.ulpifex.setapont",
+      "signingCertSha256": [
+        "97c630e1a245c6c5244cb21278edd528aba760f8af6a6a969a07dd987376a593"
+      ],
+      "keywords": [
+        "step counter",
+        "pedometer",
+        "walking",
+        "steps",
+        "daily goal",
+        "low vision",
+        "large text",
+        "accessibility",
+        "offline",
+        "walk points",
+        "lépésszámláló",
+        "lépés",
+        "séta",
+        "sétapont",
+        "pont",
+        "gyengénlátó",
+        "nagyi"
+      ],
+      "category": "utilities",
+      "iconSha256": "ea1fb9abc15c083e9c06527ef87df12e889afd59704a59293cfd51015d9e64ae"
     },
     {
       "id": "ytdlp-studio",
