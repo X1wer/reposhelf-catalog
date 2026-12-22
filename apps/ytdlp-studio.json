@@ -6,6 +6,10 @@
     "repository": "X1wer/YTDLP-Studio-Android",
     "repositoryId": 1451150783
   },
+  "packageName": "io.github.x1wer.ytdlpstudio",
+  "signingCertSha256": [
+    "98c4e235a45a34d947837a11493e8cea4112415615eed3754ce05e7a7585cc29"
+  ],
   "keywords": [
     "yt-dlp",
     "video downloader",
