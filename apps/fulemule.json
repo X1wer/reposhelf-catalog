@@ -1,0 +1,32 @@
+{
+  "id": "fulemule",
+  "name": "Fülemüle",
+  "source": {
+    "provider": "github",
+    "repository": "X1wer/Fulemule",
+    "repositoryId": 1507804040
+  },
+  "packageName": "hu.ulpifex.fulemule",
+  "signingCertSha256": [
+    "04367436320e0acd04c317a1c36bfde14fdefe4d0698cec12b5e4f002e4d4c42"
+  ],
+  "keywords": [
+    "voice recorder",
+    "audio recorder",
+    "recording",
+    "dictaphone",
+    "voice memo",
+    "trim",
+    "bookmarks",
+    "offline",
+    "nightingale",
+    "hangrögzítő",
+    "diktafon",
+    "hangfelvétel",
+    "hangjegyzet",
+    "fülemüle",
+    "vágás",
+    "könyvjelző"
+  ],
+  "category": "multimedia"
+}
