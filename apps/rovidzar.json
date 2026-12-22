@@ -1,0 +1,30 @@
+{
+  "id": "rovidzar",
+  "name": "Rövidzár",
+  "source": {
+    "provider": "github",
+    "repository": "X1wer/Rovidzar",
+    "repositoryId": 1507569408
+  },
+  "packageName": "hu.ulpifex.rovidzar",
+  "signingCertSha256": [
+    "4bb3b9b8f6eae6f14cd2d13ac5a8a36da6269e4cd3f3ef953168700c90a48294"
+  ],
+  "keywords": [
+    "youtube",
+    "shorts",
+    "hide shorts",
+    "block shorts",
+    "shortstop",
+    "accessibility",
+    "digital wellbeing",
+    "offline",
+    "rövidzár",
+    "shortok elrejtése",
+    "shorts nélkül",
+    "főoldal",
+    "feliratkozások",
+    "nagy betűs"
+  ],
+  "category": "multimedia"
+}

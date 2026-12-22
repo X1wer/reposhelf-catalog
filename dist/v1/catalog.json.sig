@@ -4,7 +4,7 @@
     {
       "keyId": "catalog-2026a",
       "algorithm": "ecdsa-p256-sha256",
-      "value": "MEUCIAMWbKY00EF1o1SpDzMfyF0eoq+Tw39oSAsjQlu1NFmnAiEAw/r4CCJ0+hi8VxxBPmjfqatBddI3RZIrwFbDUeHlN1Q="
+      "value": "MEUCIDdjYM1vJkxoYoUFw1wIxmm0LmlrMEB6+SD95RIYmZrkAiEA72RT5B2nk45slXcybFh1ip/T1bN+48cxvDz8vR/NetE="
     }
   ]
 }

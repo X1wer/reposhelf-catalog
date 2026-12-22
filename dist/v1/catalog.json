@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 14,
-  "generatedAt": "2026-12-22T17:22:13Z",
-  "expiresAt": "2027-03-22T17:22:13Z",
+  "catalogSerial": 15,
+  "generatedAt": "2026-12-22T18:30:05Z",
+  "expiresAt": "2027-03-22T18:30:05Z",
   "apps": [
     {
       "id": "card-duel",
@@ -183,6 +183,37 @@
       ],
       "category": "utilities",
       "iconSha256": "c56341be558887c5949c457a9056874befc2028826056f2a683e850ba3c8142c"
+    },
+    {
+      "id": "rovidzar",
+      "name": "Rövidzár",
+      "source": {
+        "provider": "github",
+        "repository": "X1wer/Rovidzar",
+        "repositoryId": 1507569408
+      },
+      "packageName": "hu.ulpifex.rovidzar",
+      "signingCertSha256": [
+        "4bb3b9b8f6eae6f14cd2d13ac5a8a36da6269e4cd3f3ef953168700c90a48294"
+      ],
+      "keywords": [
+        "youtube",
+        "shorts",
+        "hide shorts",
+        "block shorts",
+        "shortstop",
+        "accessibility",
+        "digital wellbeing",
+        "offline",
+        "rövidzár",
+        "shortok elrejtése",
+        "shorts nélkül",
+        "főoldal",
+        "feliratkozások",
+        "nagy betűs"
+      ],
+      "category": "multimedia",
+      "iconSha256": "9d6ffc8a4f265b8b1257920cd6dd3357453ca3b3516ef29696b3429323fc0921"
     },
     {
       "id": "setapont",
