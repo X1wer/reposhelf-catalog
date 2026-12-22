@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 10,
-  "generatedAt": "2026-12-21T21:33:51Z",
-  "expiresAt": "2027-03-21T21:33:51Z",
+  "catalogSerial": 11,
+  "generatedAt": "2026-12-22T03:58:57Z",
+  "expiresAt": "2027-03-22T03:58:57Z",
   "apps": [
     {
       "id": "card-duel",
@@ -150,6 +150,39 @@
       ],
       "category": "multimedia",
       "iconSha256": "bc7a3bda15e9494b6da1ab1e66fa60c643351229b9481cc6fa852f5d8e1a0092"
+    },
+    {
+      "id": "pdf-ezermester",
+      "name": "PDF Ezermester",
+      "source": {
+        "provider": "github",
+        "repository": "X1wer/PDF-Ezermester",
+        "repositoryId": 1506540170
+      },
+      "packageName": "hu.ulpifex.pdfezermester",
+      "signingCertSha256": [
+        "3ceb491655bf640c789ca760c8ba88164be7a3931288d3b71dfec338ab64a16d"
+      ],
+      "keywords": [
+        "pdf",
+        "pdf tools",
+        "pdf converter",
+        "merge pdf",
+        "split pdf",
+        "images to pdf",
+        "word to pdf",
+        "excel to pdf",
+        "powerpoint to pdf",
+        "offline",
+        "pdf szerkesztő",
+        "pdf átalakító",
+        "egyesítés",
+        "szétvágás",
+        "képből pdf",
+        "nagy betűs"
+      ],
+      "category": "utilities",
+      "iconSha256": "c56341be558887c5949c457a9056874befc2028826056f2a683e850ba3c8142c"
     },
     {
       "id": "ytdlp-studio",
