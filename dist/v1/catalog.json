@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 13,
-  "generatedAt": "2026-12-22T06:48:05Z",
-  "expiresAt": "2027-03-22T06:48:05Z",
+  "catalogSerial": 14,
+  "generatedAt": "2026-12-22T17:22:13Z",
+  "expiresAt": "2027-03-22T17:22:13Z",
   "apps": [
     {
       "id": "card-duel",
@@ -186,7 +186,7 @@
     },
     {
       "id": "setapont",
-      "name": "Sétapont",
+      "name": "Sétappont",
       "source": {
         "provider": "github",
         "repository": "X1wer/Setapont",
@@ -210,6 +210,7 @@
         "lépésszámláló",
         "lépés",
         "séta",
+        "sétappont",
         "sétapont",
         "pont",
         "gyengénlátó",

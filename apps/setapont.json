@@ -1,6 +1,6 @@
 {
   "id": "setapont",
-  "name": "Sétapont",
+  "name": "Sétappont",
   "source": {
     "provider": "github",
     "repository": "X1wer/Setapont",
@@ -24,6 +24,7 @@
     "lépésszámláló",
     "lépés",
     "séta",
+    "sétappont",
     "sétapont",
     "pont",
     "gyengénlátó",
