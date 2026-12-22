@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogSerial": 15,
-  "generatedAt": "2026-12-22T18:30:05Z",
-  "expiresAt": "2027-03-22T18:30:05Z",
+  "catalogSerial": 16,
+  "generatedAt": "2026-12-22T22:23:11Z",
+  "expiresAt": "2027-03-22T22:23:11Z",
   "apps": [
     {
       "id": "card-duel",
@@ -30,6 +30,39 @@
       ],
       "category": "games",
       "iconSha256": "33acdb54b567b1c199ffc0694d214b6cc94095e083bf37a0377cc72665e51c37"
+    },
+    {
+      "id": "fulemule",
+      "name": "Fülemüle",
+      "source": {
+        "provider": "github",
+        "repository": "X1wer/Fulemule",
+        "repositoryId": 1507804040
+      },
+      "packageName": "hu.ulpifex.fulemule",
+      "signingCertSha256": [
+        "04367436320e0acd04c317a1c36bfde14fdefe4d0698cec12b5e4f002e4d4c42"
+      ],
+      "keywords": [
+        "voice recorder",
+        "audio recorder",
+        "recording",
+        "dictaphone",
+        "voice memo",
+        "trim",
+        "bookmarks",
+        "offline",
+        "nightingale",
+        "hangrögzítő",
+        "diktafon",
+        "hangfelvétel",
+        "hangjegyzet",
+        "fülemüle",
+        "vágás",
+        "könyvjelző"
+      ],
+      "category": "multimedia",
+      "iconSha256": "6a92080564ff1270ceb174c8303917bdb347e3e55540bb48348b5fbe5d07a67c"
     },
     {
       "id": "headphone-alarm",
